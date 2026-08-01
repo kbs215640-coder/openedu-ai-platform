@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B5EBB" />
+  <title>Open Edu AI - Kiểm tra khả năng xin Visa</title>
+  <style>
+    :root{
+      --blue:#0B5EBB;
+      --blue2:#28A8E0;
+      --blue3:#EAF6FD;
+      --ink:#16324A;
+      --muted:#64748B;
+      --line:#DCEAF5;
+      --bg:#F4F8FC;
+      --green:#0F9D72;
+      --red:#D9485F;
+      --amber:#D98900;
+      --white:#FFFFFF;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:
+        radial-gradient(circle at top left, rgba(40,168,224,.18), transparent 30%),
+        linear-gradient(180deg,#F8FBFE 0%,var(--bg) 100%);
+      font-family:Inter,"Segoe UI",Arial,sans-serif;
+      color:var(--ink);
+      min-height:100vh;
+      padding:20px 12px 36px;
+    }
+    .shell{max-width:560px;margin:0 auto}
+    .brand{
+      background:linear-gradient(135deg,var(--blue),#167BCB 58%,var(--blue2));
+      border-radius:26px;
+      padding:22px;
+      color:#fff;
+      box-shadow:0 18px 45px rgba(11,94,187,.24);
+      margin-bottom:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .brand:after{
+      content:"";
+      position:absolute;
+      width:180px;height:180px;border-radius:50%;
+      right:-70px;top:-80px;background:rgba(255,255,255,.10);
+    }
+    .brand-row{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+    .logo-wrap{
+      width:82px;height:82px;border-radius:22px;background:#fff;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:inset 0 0 0 1px rgba(11,94,187,.08);
+      flex:0 0 auto;
+    }
+    .logo-wrap img{width:70px;height:70px;object-fit:contain}
+    .brand h1{font-size:26px;margin:0 0 5px;font-weight:900;letter-spacing:.3px}
+    .brand p{margin:0;font-size:13px;line-height:1.55;opacity:.95}
+    .trust{
+      position:relative;z-index:1;margin-top:16px;
+      background:rgba(255,255,255,.13);
+      border:1px solid rgba(255,255,255,.2);
+      border-radius:16px;padding:12px 14px;
+      font-size:12px;line-height:1.65;
+    }
+    .card{
+      background:var(--white);
+      border:1px solid rgba(11,94,187,.09);
+      border-radius:26px;
+      padding:24px;
+      box-shadow:0 14px 40px rgba(15,57,91,.10);
+    }
+    .progress-head{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:10px;font-size:12px;font-weight:800;color:var(--muted)
+    }
+    .progress{
+      height:9px;background:#E7EFF7;border-radius:99px;overflow:hidden;margin-bottom:24px
+    }
+    .progress > div{
+      height:100%;width:20%;background:linear-gradient(90deg,var(--blue),var(--blue2));
+      border-radius:99px;transition:width .25s ease
+    }
+    h2{
+      margin:0 0 6px;font-size:22px;color:var(--blue);font-weight:900
+    }
+    .sub{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:18px}
+    .field{margin-top:15px}
+    label{display:block;font-size:13px;font-weight:800;color:#36566F;margin-bottom:7px}
+    select,input{
+      width:100%;padding:14px 13px;border:1.5px solid var(--line);
+      border-radius:14px;background:#F9FCFF;color:var(--ink);
+      font-size:14px;outline:none;transition:.2s;
+    }
+    select:focus,input:focus{border-color:var(--blue2);box-shadow:0 0 0 4px rgba(40,168,224,.12)}
+    .actions{display:flex;gap:10px;margin-top:24px}
+    button,.btn{
+      width:100%;border:0;border-radius:15px;padding:15px 16px;
+      font-weight:900;font-size:14px;cursor:pointer;text-align:center;
+      text-decoration:none;display:block;transition:.18s;
+    }
+    button:active,.btn:active{transform:scale(.985)}
+    .primary{background:linear-gradient(135deg,var(--blue),#167BCB);color:#fff}
+    .secondary{background:#EDF4FA;color:#36566F}
+    .success{background:linear-gradient(135deg,#078C66,var(--green));color:#fff}
+    .facebook{background:#1877F2;color:#fff}
+    .website{background:#0F9D72;color:#fff}
+    .hidden{display:none!important}
+    .result-title{text-align:center;margin-bottom:8px}
+    .score-circle{
+      width:132px;height:132px;border-radius:50%;
+      border:10px solid var(--blue2);display:flex;align-items:center;justify-content:center;
+      margin:20px auto 10px;font-size:34px;font-weight:950;color:var(--blue);
+      background:#F8FCFF;box-shadow:0 10px 30px rgba(11,94,187,.12)
+    }
+    .level{text-align:center;font-size:14px;font-weight:900;margin-bottom:20px;color:var(--muted)}
+    .section-title{font-size:13px;font-weight:900;margin:18px 0 8px}
+    .res-box{
+      background:#F8FBFE;padding:16px;border-radius:15px;font-size:13px;
+      line-height:1.75;border-left:5px solid var(--blue2)
+    }
+    .risk{border-left-color:var(--red);background:#FFF7F8}
+    .advice{border-left-color:var(--green);background:#F4FCF9}
+    .notice{
+      margin-top:20px;background:#FFF9E8;padding:16px;border-radius:15px;
+      border-left:5px solid #F2A900;font-size:12px;line-height:1.7;color:#6B5316
+    }
+    .footer{
+      margin-top:14px;text-align:center;font-size:11px;color:#7C8FA1;line-height:1.6
+    }
+    @media(max-width:420px){
+      body{padding:12px 8px 26px}
+      .brand{padding:18px;border-radius:22px}
+      .card{padding:19px;border-radius:22px}
+      .logo-wrap{width:70px;height:70px;border-radius:18px}
+      .logo-wrap img{width:60px;height:60px}
+      .brand h1{font-size:22px}
+      .actions{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="brand">
+      <div class="brand-row">
+        <div class="logo-wrap"><img src="logo.png" alt="Open Edu logo" /></div>
+        <div>
+          <h1>OPEN EDU AI</h1>
+          <p>Hệ thống đánh giá hồ sơ du học Hàn Quốc<br />Minh bạch · An toàn · Định hướng đúng</p>
+        </div>
+      </div>
+      <div class="trust">
+        Open Edu kết nối học sinh Việt Nam với các chương trình giáo dục Hàn Quốc,
+        hỗ trợ lựa chọn lộ trình phù hợp, giảm chi phí và hạn chế rủi ro cho học sinh và phụ huynh.
+      </div>
+    </section>
+
+    <section class="card">
+      <div id="progressArea">
+        <div class="progress-head">
+          <span id="stepLabel">Bước 1 / 5</span>
+          <span id="stepPercent">20%</span>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+
+      <form id="visaForm">
+        <section id="pg1" class="step">
+          <h2>1. Thông tin cá nhân</h2>
+          <div class="sub">Vui lòng chọn thông tin phù hợp nhất với hồ sơ hiện tại của bạn.</div>
+
+          <div class="field">
+            <label for="v_typ">Loại Visa mong muốn</label>
+            <select name="v_typ" id="v_typ">
+              <option value="D2">D-2 (Đại học / Sau đại học)</option>
+              <option value="D4" selected>D-4 (Học tiếng Hàn)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_reg">Quê quán (Tỉnh/Thành phố)</label>
+            <select name="v_reg" id="v_reg">
+              <option value="safe">Hà Nội / TP.HCM / Đà Nẵng</option>
+              <option value="norm" selected>Tỉnh, thành phố khác</option>
+              <option value="risk">Khu vực cần thẩm tra kỹ hơn</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_his">Lịch sử từ chối Visa</label>
+            <select name="v_his" id="v_his">
+              <option value="f" selected>Chưa từng bị từ chối</option>
+              <option value="r">Đã từng bị từ chối</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_rel">Người thân tại Hàn Quốc</label>
+            <select name="v_rel" id="v_rel">
+              <option value="n" selected>Không có</option>
+              <option value="y">Có</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="primary" onclick="nextPage(1,2)">Tiếp theo →</button>
+          </div>
+        </section>
+
+        <section id="pg2" class="step hidden">
+          <h2>2. Học vấn & kinh nghiệm</h2>
+          <div class="sub">Thông tin học tập và thời gian trống ảnh hưởng lớn đến việc đánh giá hồ sơ.</div>
+
+          <div class="field">
+            <label for="v_gpa">Điểm trung bình GPA (thang 10)</label>
+            <input type="number" name="v_gpa" id="v_gpa" value="7.0" min="0" max="10" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="v_tar">Khu vực trường mục tiêu</label>
+            <select name="v_tar" id="v_tar">
+              <option value="seoul">Seoul / Vùng thủ đô</option>
+              <option value="local">Khu vực địa phương</option>
+              <option value="any" selected>Chưa quyết định</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_gap">Thời gian trống sau tốt nghiệp</label>
+            <select name="v_gap" id="v_gap">
+              <option value="0">Dưới 1 năm</option>
+              <option value="1">1–2 năm</option>
+              <option value="3">Trên 3 năm</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_vss">Bảo hiểm xã hội / VssID</label>
+            <select name="v_vss" id="v_vss">
+              <option value="y">Có</option>
+              <option value="n" selected>Không có</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" onclick="nextPage(2,1)">← Quay lại</button>
+            <button type="button" class="primary" onclick="nextPage(2,3)">Tiếp theo →</button>
+          </div>
+        </section>
+
+        <section id="pg3" class="step hidden">
+          <h2>3. Năng lực tài chính</h2>
+          <div class="sub">Khả năng chứng minh tài chính cần được xem xét cùng với thu nhập và tài sản.</div>
+
+          <div class="field">
+            <label for="v_fam">Tiền tiết kiệm có thể chứng minh</label>
+            <select name="v_fam" id="v_fam">
+              <option value="300">Trên 300 triệu VND</option>
+              <option value="200">Trên 200 triệu VND</option>
+              <option value="0">Chưa rõ / Chưa chuẩn bị</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_fmt">Hình thức chứng minh tài sản / thu nhập</label>
+            <select name="v_fmt" id="v_fmt">
+              <option value="as">Sổ đỏ / Bất động sản</option>
+              <option value="sl">Bảng lương / Thu nhập ổn định</option>
+              <option value="bz" selected>Kinh doanh</option>
+              <option value="no">Chưa có tài liệu chứng minh</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_sou">Người chi trả chính</label>
+            <select name="v_sou" id="v_sou">
+              <option value="p">Bố mẹ</option>
+              <option value="b">Bố mẹ + Bản thân</option>
+              <option value="s">Tự túc</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" onclick="nextPage(3,2)">← Quay lại</button>
+            <button type="button" class="primary" onclick="nextPage(3,4)">Tiếp theo →</button>
+          </div>
+        </section>
+
+        <section id="pg4" class="step hidden">
+          <h2>4. Kế hoạch chuẩn bị</h2>
+          <div class="sub">So sánh ngân sách thực tế với chi phí dự kiến để xác định mức độ sẵn sàng.</div>
+
+          <div class="field">
+            <label for="v_wnt">Chi phí dự kiến</label>
+            <select name="v_wnt" id="v_wnt">
+              <option value="250">Khoảng 250 triệu VND</option>
+              <option value="100">Khoảng 100 triệu VND</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_can">Ngân sách thực tế</label>
+            <select name="v_can" id="v_can">
+              <option value="250">Trên 250 triệu VND</option>
+              <option value="100">Dưới 100 triệu VND</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" onclick="nextPage(4,3)">← Quay lại</button>
+            <button type="button" class="primary" onclick="nextPage(4,5)">Tiếp theo →</button>
+          </div>
+        </section>
+
+        <section id="pg5" class="step hidden">
+          <h2>5. Quyết tâm & mục tiêu</h2>
+          <div class="sub">Đây là bước cuối cùng trước khi hệ thống tạo báo cáo sơ bộ.</div>
+
+          <div class="field">
+            <label for="v_int">Mức độ quan tâm</label>
+            <select name="v_int" id="v_int">
+              <option value="h">Rất cao</option>
+              <option value="n" selected>Muốn đi du học</option>
+              <option value="l">Đang tìm hiểu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_wea">Điểm yếu lớn nhất</label>
+            <select name="v_wea" id="v_wea">
+              <option value="finance">Tài chính</option>
+              <option value="doc">Hồ sơ</option>
+              <option value="lang">Tiếng Hàn</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="v_str">Điểm mạnh lớn nhất</label>
+            <select name="v_str" id="v_str">
+              <option value="finance">Tài chính</option>
+              <option value="doc">Hồ sơ</option>
+              <option value="lang">Tiếng Hàn</option>
+            </select>
+          </div>
+          <div class="actions">
+            <button type="button" class="secondary" onclick="nextPage(5,4)">← Quay lại</button>
+            <button type="button" class="success" onclick="finalReport()">Xem kết quả phân tích ✓</button>
+          </div>
+        </section>
+      </form>
+
+      <section id="pgRes" class="step hidden">
+        <h2 class="result-title">Báo cáo đánh giá hồ sơ Visa</h2>
+        <div class="sub" style="text-align:center">Kết quả sơ bộ từ hệ thống Open Edu AI</div>
+
+        <div id="res_s" class="score-circle">0%</div>
+        <div id="res_level" class="level"></div>
+
+        <div class="section-title">Điểm tích cực</div>
+        <div id="res_d" class="res-box"></div>
+
+        <div class="section-title" style="color:var(--red)">Yếu tố cần lưu ý</div>
+        <div id="res_r" class="res-box risk"></div>
+
+        <div class="section-title" style="color:var(--green)">Đề xuất bổ sung</div>
+        <div id="res_a" class="res-box advice"></div>
+
+        <div class="notice">
+          <b>Lưu ý quan trọng</b><br />
+          Kết quả này chỉ mang tính tham khảo, không phải cam kết cấp Visa.
+          Việc cấp Visa do Đại sứ quán, Lãnh sự quán hoặc cơ quan có thẩm quyền quyết định.
+          Open Edu hỗ trợ kiểm tra và hoàn thiện hồ sơ theo từng trường hợp cụ thể.
+        </div>
+
+        <div class="actions" style="margin-top:18px;flex-direction:column">
+          <button type="button" class="primary" onclick="contactOpenEdu()">Đăng ký tư vấn Open Edu</button>
+          <a class="btn website" href="https://openedu.com.vn/" target="_blank" rel="noopener">Website Open Edu</a>
+          <a class="btn facebook" href="https://www.facebook.com/share/1BSNdbNBNo/" target="_blank" rel="noopener">Facebook Open Edu</a>
+          <button type="button" class="secondary" onclick="location.reload()">Kiểm tra lại từ đầu</button>
+        </div>
+      </section>
+    </section>
+
+    <div class="footer">
+      © Open Edu · Hệ thống tư vấn du học Hàn Quốc<br />
+      Thông tin và kết quả cần được chuyên viên xác nhận trước khi nộp hồ sơ.
+    </div>
+  </main>
+
+  <script>
+    const TOTAL_STEPS = 5;
+
+    function updateProgress(step){
+      const percent = Math.round((step / TOTAL_STEPS) * 100);
+      document.getElementById('stepLabel').innerText = `Bước ${step} / ${TOTAL_STEPS}`;
+      document.getElementById('stepPercent').innerText = `${percent}%`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+    }
+
+    function nextPage(current, next){
+      document.getElementById('pg' + current).classList.add('hidden');
+      document.getElementById('pg' + next).classList.remove('hidden');
+      updateProgress(next);
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function contactOpenEdu(){
+      const scoreText = document.getElementById('res_s').innerText;
+      const positiveText = document.getElementById('res_d').innerText;
+      const riskText = document.getElementById('res_r').innerText;
+      const adviceText = document.getElementById('res_a').innerText;
+
+      const diagText =
+        "[Điểm tích cực] " + positiveText +
+        "\n[Yếu tố cần lưu ý] " + riskText +
+        "\n[Đề xuất] " + adviceText;
+
+      const airtableFormUrl =
+        "https://airtable.com/appQ5oQKpdoMr8H4A/pagXv0YaOYknnyaw3/form" +
+        "?prefill_Tr%E1%BA%A1ng+th%C3%A1i=" + encodeURIComponent(scoreText) +
+        "&prefill_%C4%90%E1%BA%B7t+c%C3%A2u+h%E1%BB%8Fi(%EC%A7%88%EB%AC%B8%ED%95%98%EA%B8%B0)=" + encodeURIComponent(diagText) +
+        "&prefill_Ngu%E1%BB%93n=OpenEdu+VisaAI";
+
+      window.location.href = airtableFormUrl;
+    }
+
+    function finalReport(){
+      let score = 65;
+      let positive = "";
+      let risk = "";
+
+      const reg = document.getElementById('v_reg').value;
+      const his = document.getElementById('v_his').value;
+      const rel = document.getElementById('v_rel').value;
+      const gpa = parseFloat(document.getElementById('v_gpa').value || "0");
+      const fam = parseInt(document.getElementById('v_fam').value || "0", 10);
+      const can = parseFloat(document.getElementById('v_can').value || "0");
+      const want = parseFloat(document.getElementById('v_wnt').value || "0");
+      const vss = document.getElementById('v_vss').value;
+      const gap = document.getElementById('v_gap').value;
+      const proof = document.getElementById('v_fmt').value;
+
+      if(reg === "risk"){ score -= 20; risk += "• Khu vực cư trú có thể cần thẩm tra kỹ hơn.<br>"; }
+      if(his === "r"){ score -= 30; risk += "• Có lịch sử từ chối Visa; cần phân tích nguyên nhân trước khi nộp lại.<br>"; }
+      if(rel === "y"){ score -= 8; risk += "• Có người thân tại Hàn Quốc; cần giải thích rõ mục đích học tập và kế hoạch sau tốt nghiệp.<br>"; }
+      if(gpa < 6.5){ score -= 18; risk += "• GPA dưới 6.5; nên bổ sung năng lực tiếng Hàn và kế hoạch học tập rõ ràng.<br>"; }
+      else if(gpa >= 8.0){ score += 8; positive += "• GPA tốt, có lợi cho việc chứng minh năng lực học tập.<br>"; }
+
+      if(gap === "3"){ score -= 12; risk += "• Thời gian trống trên 3 năm; cần hồ sơ giải trình và chứng minh quá trình làm việc/học tập.<br>"; }
+      if(can < want){ score -= 18; risk += "• Ngân sách thực tế thấp hơn chi phí dự kiến.<br>"; }
+      if(vss === "y"){ score += 8; positive += "• Có VssID/BHXH giúp chứng minh quá trình làm việc ổn định.<br>"; }
+      if(fam >= 300){ score += 12; positive += "• Năng lực tài chính ở mức tương đối tốt.<br>"; }
+      else if(fam === 0){ score -= 10; risk += "• Chưa chuẩn bị rõ nguồn tiền tiết kiệm.<br>"; }
+
+      if(proof === "sl" || proof === "as"){ score += 5; positive += "• Có hình thức chứng minh thu nhập/tài sản tương đối rõ ràng.<br>"; }
+      if(proof === "no"){ score -= 12; risk += "• Chưa có tài liệu chứng minh tài chính hoặc tài sản.<br>"; }
+
+      score = Math.max(5, Math.min(95, score));
+
+      let level = "";
+      let advice = "";
+      if(score >= 80){
+        level = "Mức chuẩn bị tốt";
+        advice = "Hồ sơ có triển vọng tích cực. Nên kiểm tra lại giấy tờ, kế hoạch học tập và chuẩn bị phỏng vấn trước khi nộp.";
+      }else if(score >= 65){
+        level = "Mức chuẩn bị khá";
+        advice = "Có thể tiếp tục chuẩn bị hồ sơ, nhưng cần bổ sung các điểm còn yếu và xác nhận điều kiện mới nhất với Open Edu.";
+      }else if(score >= 45){
+        level = "Cần bổ sung hồ sơ";
+        advice = "Nên ưu tiên củng cố tài chính, tiếng Hàn, giải trình thời gian trống và lựa chọn chương trình phù hợp hơn.";
+      }else{
+        level = "Cần chuyên viên đánh giá";
+        advice = "Hồ sơ hiện có nhiều yếu tố rủi ro. Nên được chuyên viên Open Edu kiểm tra trước khi quyết định nộp hồ sơ.";
+      }
+
+      document.getElementById('res_s').innerText = score + "%";
+      document.getElementById('res_level').innerText = level;
+      document.getElementById('res_d').innerHTML = positive || "• Chưa phát hiện điểm nổi bật; cần đánh giá chi tiết hơn.";
+      document.getElementById('res_r').innerHTML = risk || "• Chưa phát hiện rủi ro lớn từ thông tin đã nhập.";
+      document.getElementById('res_a').innerText = advice;
+
+      document.getElementById('pg5').classList.add('hidden');
+      document.getElementById('pgRes').classList.remove('hidden');
+      document.getElementById('progressArea').classList.add('hidden');
+      window.scrollTo({top:0, behavior:'smooth'});
+
+      const form = document.getElementById('visaForm');
+      const formData = new FormData(form);
+      formData.append("Score", score + "%");
+      formData.append("Source", "OpenEdu Visa AI");
+
+      fetch("https://formspree.io/f/xwvaadeb", {
+        method:"POST",
+        body:formData,
+        headers:{'Accept':'application/json'}
+      }).catch(() => {});
+    }
+
+    updateProgress(1);
+  </script>
+</body>
+</html>
