@@ -129,6 +129,36 @@
     .footer{
       margin-top:14px;text-align:center;font-size:11px;color:#7C8FA1;line-height:1.6
     }
+
+    .quick-menu{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+      margin:16px 0;
+    }
+    .quick-link{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:54px;
+      padding:12px;
+      border-radius:15px;
+      text-decoration:none;
+      font-weight:900;
+      font-size:13px;
+      text-align:center;
+      border:1px solid rgba(11,94,187,.12);
+      background:#fff;
+      color:var(--blue);
+      box-shadow:0 8px 22px rgba(15,57,91,.08);
+      cursor:pointer;
+    }
+    .quick-link.primary-menu{background:linear-gradient(135deg,var(--blue),#167BCB);color:#fff}
+    .quick-link.green-menu{background:#0F9D72;color:#fff}
+    .quick-link.facebook-menu{background:#1877F2;color:#fff}
+    .quick-link.orange-menu{background:#F97316;color:#fff}
+
     @media(max-width:420px){
       body{padding:12px 8px 26px}
       .brand{padding:18px;border-radius:22px}
@@ -164,7 +194,17 @@
       </div>
     </section>
 
-    <section class="card">
+
+    <nav class="quick-menu" aria-label="Open Edu quick menu">
+      <a class="quick-link primary-menu" href="https://udify.app/chat/e7B0oJ1rgcUQ6fq5" target="_blank" rel="noopener">🤖 AI tư vấn / 100 câu hỏi</a>
+      <a class="quick-link green-menu" href="#visa-check">🛂 Kiểm tra Visa</a>
+      <button class="quick-link orange-menu" type="button" onclick="showPrograms()">🎓 Chương trình du học</button>
+      <button class="quick-link" type="button" onclick="contactOpenEdu()">☎ Tư vấn 1:1</button>
+      <a class="quick-link" href="https://openedu.com.vn/" target="_blank" rel="noopener">🌐 Website Open Edu</a>
+      <a class="quick-link facebook-menu" href="https://www.facebook.com/share/1BSNdbNBNo/" target="_blank" rel="noopener">📘 Facebook Open Edu</a>
+    </nav>
+
+    <section class="card" id="visa-check">
       <div id="progressArea">
         <div class="progress-head">
           <span id="stepLabel">Bước 1 / 5</span>
@@ -400,6 +440,11 @@
     }
 
 
+
+    function showPrograms(){
+      alert("Danh mục chương trình đã được tạo. Tài liệu chi tiết sẽ được cập nhật trong bước nội dung tiếp theo.");
+    }
+
     function buildVisaSummary(){
       const score = document.getElementById('res_s').innerText;
       const level = document.getElementById('res_level').innerText;
@@ -436,10 +481,10 @@ Vui lòng phân tích hồ sơ và hướng dẫn bước tiếp theo phù hợp
     }
 
     function contactOpenEdu(){
-      const scoreText = document.getElementById('res_s').innerText;
-      const positiveText = document.getElementById('res_d').innerText;
-      const riskText = document.getElementById('res_r').innerText;
-      const adviceText = document.getElementById('res_a').innerText;
+      const scoreText = document.getElementById('res_s')?.innerText || "Chưa kiểm tra";
+      const positiveText = document.getElementById('res_d')?.innerText || "Người dùng đăng ký tư vấn trực tiếp.";
+      const riskText = document.getElementById('res_r')?.innerText || "Chưa có kết quả đánh giá.";
+      const adviceText = document.getElementById('res_a')?.innerText || "Cần chuyên viên Open Edu liên hệ.";
 
       const diagText =
         "[Điểm tích cực] " + positiveText +
