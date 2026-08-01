@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B5EBB" />
-  <title>Open Edu AI - Visa & Tư vấn AI</title>
+  <title>Open Edu AI Platform</title>
   <style>
     :root{
       --blue:#0B5EBB;
@@ -130,6 +130,31 @@
       margin-top:14px;text-align:center;font-size:11px;color:#7C8FA1;line-height:1.6
     }
 
+
+    .modal-backdrop{
+      position:fixed;inset:0;background:rgba(10,30,50,.55);
+      display:flex;align-items:center;justify-content:center;
+      padding:18px;z-index:9999;
+    }
+    .modal-card{
+      width:min(520px,100%);max-height:88vh;overflow:auto;
+      background:#fff;border-radius:24px;padding:22px;
+      box-shadow:0 24px 70px rgba(0,0,0,.28);
+    }
+    .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+    .modal-head h3{margin:0;color:var(--blue);font-size:21px}
+    .close-btn{
+      width:38px;height:38px;padding:0;margin:0;border-radius:50%;
+      background:#EDF4FA;color:#36566F;font-size:18px
+    }
+    .program-grid{display:grid;grid-template-columns:1fr;gap:10px}
+    .program-item{
+      border:1px solid var(--line);border-radius:16px;padding:14px;
+      background:#F9FCFF
+    }
+    .program-item b{display:block;color:var(--blue);margin-bottom:5px}
+    .program-item span{font-size:12px;line-height:1.55;color:var(--muted)}
+
     .quick-menu{
       display:grid;
       grid-template-columns:repeat(2,minmax(0,1fr));
@@ -199,7 +224,7 @@
       <a class="quick-link primary-menu" href="https://udify.app/chat/e7B0oJ1rgcUQ6fq5" target="_blank" rel="noopener">🤖 AI tư vấn / 100 câu hỏi</a>
       <a class="quick-link green-menu" href="#visa-check">🛂 Kiểm tra Visa</a>
       <button class="quick-link orange-menu" type="button" onclick="showPrograms()">🎓 Chương trình du học</button>
-      <button class="quick-link" type="button" onclick="contactOpenEdu()">☎ Tư vấn 1:1</button>
+      <button class="quick-link" type="button" onclick="openConsultation()">☎ Tư vấn 1:1</button>
       <a class="quick-link" href="https://openedu.com.vn/" target="_blank" rel="noopener">🌐 Website Open Edu</a>
       <a class="quick-link facebook-menu" href="https://www.facebook.com/share/1BSNdbNBNo/" target="_blank" rel="noopener">📘 Facebook Open Edu</a>
     </nav>
@@ -416,6 +441,42 @@
       </section>
     </section>
 
+
+    <div id="programModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="programTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="programTitle">Chương trình Open Edu</h3>
+          <button class="close-btn" type="button" onclick="closePrograms()">×</button>
+        </div>
+        <div class="program-grid">
+          <div class="program-item">
+            <b>1. Học tiếng Hàn (D-4)</b>
+            <span>Khóa tiếng Hàn tại trường đại học, chuẩn bị TOPIK và lộ trình chuyển tiếp.</span>
+          </div>
+          <div class="program-item">
+            <b>2. Đại học (D-2)</b>
+            <span>Tư vấn ngành học, khu vực, học phí, học bổng và điều kiện tuyển sinh.</span>
+          </div>
+          <div class="program-item">
+            <b>3. Sau đại học (D-2)</b>
+            <span>Chương trình thạc sĩ, tiến sĩ và định hướng nghiên cứu tại Hàn Quốc.</span>
+          </div>
+          <div class="program-item">
+            <b>4. TOPIK & tiếng Hàn</b>
+            <span>Lộ trình học tiếng, luyện thi TOPIK và chuẩn bị phỏng vấn.</span>
+          </div>
+          <div class="program-item">
+            <b>5. Tư vấn hồ sơ cá nhân</b>
+            <span>Đánh giá học lực, tài chính, thời gian trống và lựa chọn chương trình phù hợp.</span>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:16px;flex-direction:column">
+          <a class="btn primary" href="https://openedu.com.vn/" target="_blank" rel="noopener">Xem thông tin trên Website</a>
+          <button class="secondary" type="button" onclick="openConsultation()">Đăng ký tư vấn chương trình</button>
+        </div>
+      </div>
+    </div>
+
     <div class="footer">
       © Open Edu · Hệ thống tư vấn du học Hàn Quốc<br />
       Thông tin và kết quả cần được chuyên viên xác nhận trước khi nộp hồ sơ.
@@ -442,7 +503,19 @@
 
 
     function showPrograms(){
-      alert("Danh mục chương trình đã được tạo. Tài liệu chi tiết sẽ được cập nhật trong bước nội dung tiếp theo.");
+      document.getElementById('programModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePrograms(){
+      document.getElementById('programModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function openConsultation(){
+      const base = "https://airtable.com/appQ5oQKpdoMr8H4A/pagXv0YaOYknnyaw3/form";
+      const url = base + "?prefill_Ngu%E1%BB%93n=OpenEdu+1to1";
+      window.location.href = url;
     }
 
     function buildVisaSummary(){
@@ -571,6 +644,14 @@ Vui lòng phân tích hồ sơ và hướng dẫn bước tiếp theo phù hợp
         headers:{'Accept':'application/json'}
       }).catch(() => {});
     }
+
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closePrograms();
+    });
+    document.getElementById('programModal').addEventListener('click', function(e){
+      if(e.target === this) closePrograms();
+    });
 
     updateProgress(1);
   </script>
