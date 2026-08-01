@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kiểm tra Visa - Open Edu</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt="Open Edu"><span>OPEN EDU AI</span></a>
+    <nav class="navlinks">
+      <a href="faq.html">100 câu hỏi</a>
+      <a href="visa.html">Kiểm tra Visa</a>
+      <a href="program.html">Chương trình</a>
+      <a href="school.html">Chọn trường</a>
+      <a href="consult.html">Tư vấn 1:1</a>
+    </nav>
+  </div>
+</header>
+
+<main><section class="page-head"><div class="container"><h1>Kiểm tra khả năng xin Visa</h1><p>Kết quả sơ bộ, không phải cam kết cấp Visa.</p></div></section>
+<section class="section"><div class="container"><div class="form-card">
+<div class="two"><div class="field"><label>GPA (thang 10)</label><input id="gpa" type="number" value="7.0" step="0.1"></div><div class="field"><label>Thời gian trống</label><select id="gap"><option value="0">Dưới 1 năm</option><option value="1">1–2 năm</option><option value="3">Trên 3 năm</option></select></div></div>
+<div class="two"><div class="field"><label>Tài chính</label><select id="finance"><option value="strong">Tốt</option><option value="normal" selected>Trung bình</option><option value="weak">Yếu / chưa rõ</option></select></div><div class="field"><label>Lịch sử từ chối Visa</label><select id="refused"><option value="no">Chưa từng</option><option value="yes">Đã từng</option></select></div></div>
+<div class="two"><div class="field"><label>TOPIK</label><select id="topik"><option value="none">Chưa có</option><option value="1-2">TOPIK 1–2</option><option value="3plus">TOPIK 3 trở lên</option></select></div><div class="field"><label>Ngân sách</label><select id="budget"><option value="high">Trên 250 triệu</option><option value="normal" selected>100–250 triệu</option><option value="low">Dưới 100 triệu</option></select></div></div>
+<button class="btn btn-green" style="width:100%" onclick="calculateVisa()">Xem kết quả</button>
+</div>
+<div id="result" class="form-card hidden" style="margin-top:16px"><div id="score" class="score">0%</div><h3 id="level" style="text-align:center"></h3><div class="result-box"><b>Điểm tích cực:</b> <span id="positive"></span><br><b>Rủi ro:</b> <span id="risk"></span></div><div class="actions"><button class="btn btn-blue" onclick="visaAI()">Tư vấn AI từ kết quả</button><button class="btn btn-light" onclick="openConsult('OpenEdu Visa')">Tư vấn 1:1</button></div></div>
+</div></section></main>
+<footer class="footer"><div class="container">© Open Edu AI Platform · Thông tin cần được chuyên viên xác nhận trước khi nộp hồ sơ.</div></footer>
+<script src="js/app.js"></script>
+<script src="js/visa.js"></script></body></html>
