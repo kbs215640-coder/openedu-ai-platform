@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B5EBB" />
-  <title>Open Edu AI - Kiểm tra khả năng xin Visa</title>
+  <title>Open Edu AI - Visa & Tư vấn AI</title>
   <style>
     :root{
       --blue:#0B5EBB;
@@ -153,6 +153,14 @@
       <div class="trust">
         Open Edu kết nối học sinh Việt Nam với các chương trình giáo dục Hàn Quốc,
         hỗ trợ lựa chọn lộ trình phù hợp, giảm chi phí và hạn chế rủi ro cho học sinh và phụ huynh.
+      </div>
+
+      <div style="position:relative;z-index:1;margin-top:14px;">
+        <a href="https://udify.app/chat/e7B0oJ1rgcUQ6fq5" target="_blank" rel="noopener"
+           style="display:block;text-align:center;text-decoration:none;background:#ffffff;color:#0B5EBB;
+                  font-weight:900;padding:14px 16px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.12);">
+          🤖 Tư vấn cùng Open Edu AI
+        </a>
       </div>
     </section>
 
@@ -359,6 +367,7 @@
         </div>
 
         <div class="actions" style="margin-top:18px;flex-direction:column">
+          <button type="button" class="success" onclick="openDifyWithResult()">🤖 Nhận tư vấn AI từ kết quả này</button>
           <button type="button" class="primary" onclick="contactOpenEdu()">Đăng ký tư vấn Open Edu</button>
           <a class="btn website" href="https://openedu.com.vn/" target="_blank" rel="noopener">Website Open Edu</a>
           <a class="btn facebook" href="https://www.facebook.com/share/1BSNdbNBNo/" target="_blank" rel="noopener">Facebook Open Edu</a>
@@ -388,6 +397,42 @@
       document.getElementById('pg' + next).classList.remove('hidden');
       updateProgress(next);
       window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+
+    function buildVisaSummary(){
+      const score = document.getElementById('res_s').innerText;
+      const level = document.getElementById('res_level').innerText;
+      const positive = document.getElementById('res_d').innerText;
+      const risk = document.getElementById('res_r').innerText;
+      const advice = document.getElementById('res_a').innerText;
+      const visaType = document.getElementById('v_typ').value;
+      const gpa = document.getElementById('v_gpa').value;
+      const gap = document.getElementById('v_gap').selectedOptions[0].text;
+      const finance = document.getElementById('v_fam').selectedOptions[0].text;
+
+      return `Xin chào Open Edu AI. Tôi vừa hoàn thành bài kiểm tra Visa.
+Loại Visa: ${visaType}
+Điểm đánh giá: ${score} (${level})
+GPA: ${gpa}
+Thời gian trống: ${gap}
+Tài chính: ${finance}
+Điểm tích cực: ${positive}
+Yếu tố cần lưu ý: ${risk}
+Đề xuất của hệ thống: ${advice}
+
+Vui lòng phân tích hồ sơ và hướng dẫn bước tiếp theo phù hợp cho tôi.`;
+    }
+
+    async function openDifyWithResult(){
+      const summary = buildVisaSummary();
+      try {
+        await navigator.clipboard.writeText(summary);
+        alert("Kết quả đã được sao chép. Hãy dán nội dung vào Open Edu AI để được tư vấn chi tiết.");
+      } catch (e) {
+        window.prompt("Hãy sao chép nội dung dưới đây và dán vào Open Edu AI:", summary);
+      }
+      window.open("https://udify.app/chat/e7B0oJ1rgcUQ6fq5", "_blank", "noopener");
     }
 
     function contactOpenEdu(){
